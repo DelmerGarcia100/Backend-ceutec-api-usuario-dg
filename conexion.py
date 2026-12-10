@@ -1,11 +1,12 @@
 import pymysql
 
 class ConexionDB:
-    def __init__(self, host, user, password, db):
+    def __init__(self, host, user, password, db, port=3306):
         self.host = host
         self.user = user
         self.password = password
         self.db = db
+        self.port = int(port)
         self.conexion = None
 
     def conectar(self):
@@ -15,6 +16,7 @@ class ConexionDB:
                 user=self.user,
                 password=self.password,
                 db=self.db,
+                port=self.port,
                 cursorclass=pymysql.cursors.Cursor
             )
         return self.conexion

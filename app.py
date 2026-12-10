@@ -12,16 +12,18 @@ CORS(app, resources={
     }
 })
 
-app.config['MYSQL_HOST'] = 'localhost'
+app.config['MYSQL_HOST'] = 'ballast.proxy.rlwy.net'
 app.config['MYSQL_USER'] = 'root'
-app.config['MYSQL_PASSWORD'] = 'Admin1234'
-app.config['MYSQL_DB'] = 'VENTAS'
+app.config['MYSQL_PASSWORD'] = 'AcItzcrBjRWtacmLZuRcfnwBiZnJvqRN'
+app.config['MYSQL_DB'] = 'railway'
+app.config['MYSQL_PORT'] = 55191
 
 db = ConexionDB(
     app.config['MYSQL_HOST'],
     app.config['MYSQL_USER'],
     app.config['MYSQL_PASSWORD'],
-    app.config['MYSQL_DB']
+    app.config['MYSQL_DB'],
+    app.config['MYSQL_PORT']
 )
 
 @app.route('/')
